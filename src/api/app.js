@@ -44,8 +44,8 @@ app.post('/send',(req,res) => {
       port: '465',
       ssl: 'true',
       auth:{
-        user:'aarshoza@gmail.com',
-        password: 'zjytkckjlzjpgvur'
+        user: process.env.email,
+        password: process.env.password
       }
     });
     var text = req.body.email + 'has sent you an email from portfolio with message' + req.body.message
@@ -80,30 +80,6 @@ app.post('/send',(req,res) => {
 }
 });
 
-// app.post('/api/email', (req, res, next) => {
-//   console.log(req.body);
-//   sendGrid.setApiKey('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');
-
-//   const msg = {
-//     to: 'aarshoza@gmail.com',
-//     from: req.body.email,
-//     subject: 'Contact from Portfolio',
-//     text: req.body.message
-//   }
-
-//   sendGrid.send(msg)
-//     .then(result => {
-//       res.status(200).json({
-//         success: true
-//       });
-//     })
-//     .catch(err => {
-//       console.log('error', err);
-//       res.status(401).json({
-//         success: false
-//       });
-//     });
-// })
 
 // app.post('/send', (req, res) => {
 //   console.log(req.body);
