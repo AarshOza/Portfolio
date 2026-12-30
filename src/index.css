@@ -30,19 +30,9 @@ code {
   box-shadow: 0px 0px 3px 1px #ccc;
 }
 
-.g-card-info {
-  margin-top:10px;
-  min-height: 100px;
-}
-
-.g-card-title {
-  font-size: 24px;
-  margin: 0px;
-}
-
-.g-card-subTitle {
-  font-size: 16px;
-  margin: 0px;
+.lightbox-image {
+  max-width: 100%;
+  max-height: 70vh;
 }
 
 .success-msg {
@@ -55,7 +45,7 @@ code {
   padding: 10px 15px;
 }
 
-.form-group.required .control-label:after {
+.control-label:after {
   content: "*";
   color: red;
 }

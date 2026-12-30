@@ -1,7 +1,5 @@
 import React from 'react';
 
-import CardInfo from './CardInfo';
-
 function Card(props) {
 
   return (
@@ -13,14 +11,13 @@ function Card(props) {
           <img className="g-card-image-website" src={props.item.imgSrc} alt={props.item.imgSrc} />
           <span className="display-inline">
             Visit {props.item.title}
-            <a className='' style={{ textDecoration: 'none' }} href={props.item.link} target='_blank' rel="noopener noreferrer">
+            <a className='' style={{ textDecoration: 'none' }} href={props.item.link} onClick={(e) => e.stopPropagation()} target='_blank' rel="noopener noreferrer">
               {' here'}
             </a>
           </span>
         </div>
       )
       }
-      { props.item.selected && <CardInfo title={props.item.title} subTitle={props.item.subTitle} link={props.item.link} />}
     </div >
   );
 }

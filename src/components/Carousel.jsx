@@ -1,6 +1,6 @@
 import React from 'react';
 
-import Card from './Card';
+import Card from './Card.jsx';
 import AnimeBlog from '../assets/images/AnimeBlog.png';
 import Connect4U from '../assets/images/Connect4U.png';
 import RNNews from '../assets/images/RNNews.jpg';
@@ -11,9 +11,7 @@ import MessengerClone from '../assets/images/MessengerClone.png';
 import iMessageClone from '../assets/images/iMessageClone.png';
 import NetflixClone from '../assets/images/NetflixClone.png';
 import AmazonClone from '../assets/images/AmazonClone.png';
-import { Col, Container, Row } from 'react-bootstrap';
-import Lightbox from 'react-image-lightbox';
-import 'react-image-lightbox/style.css'; // This only needs to be imported once in your app
+import { Button, Col, Container, Modal, Row } from 'react-bootstrap';
 
 class Carousel extends React.Component {
   constructor(props) {
@@ -21,7 +19,6 @@ class Carousel extends React.Component {
     this.state = {
       photoIndex: 0,
       isOpen: false,
-      windowWidth: window.innerWidth,
       items: [
         {
           id: 0,
@@ -29,7 +26,6 @@ class Carousel extends React.Component {
           subTitle: 'Amazon Clone with react JS',
           imgSrc: AmazonClone,
           link: 'https://amazon.aarshoza.me/',
-          selected: false,
           type: 'website'
         }, {
           id: 1,
@@ -37,7 +33,6 @@ class Carousel extends React.Component {
           subTitle: 'Netflix Clone with react JS',
           imgSrc: NetflixClone,
           link: 'https://netflix.aarshoza.me/',
-          selected: false,
           type: 'website'
         },
         {
@@ -46,7 +41,6 @@ class Carousel extends React.Component {
           subTitle: 'iMessage Clone with react JS and Firebase',
           imgSrc: iMessageClone,
           link: 'https://imessage.aarshoza.me/',
-          selected: false,
           type: 'website'
         },
         {
@@ -55,7 +49,6 @@ class Carousel extends React.Component {
           subTitle: 'Instagram Clone with react JS and Firebase',
           imgSrc: InstagramClone,
           link: 'https://instagram.aarshoza.me/',
-          selected: false,
           type: 'website'
         },
         {
@@ -64,7 +57,6 @@ class Carousel extends React.Component {
           subTitle: 'Facebook Messenger Clone with react JS and Firebase',
           imgSrc: MessengerClone,
           link: 'https://messenger.aarshoza.me/',
-          selected: false,
           type: 'website'
         },
         {
@@ -73,7 +65,6 @@ class Carousel extends React.Component {
           subTitle: 'A blog for Anime and Manga Lovers',
           imgSrc: AnimeBlog,
           link: 'http://anime-blog.aarshoza.me/',
-          selected: false,
           type: 'website'
         },
         {
@@ -82,7 +73,6 @@ class Carousel extends React.Component {
           subTitle: 'Connect with like minded people',
           imgSrc: Connect4U,
           link: 'http://connect4-u.aarshoza.me/',
-          selected: false,
           type: 'website'
         },
         {
@@ -91,7 +81,6 @@ class Carousel extends React.Component {
           subTitle: "Administrator's Workplace",
           imgSrc: adminpanel,
           link: 'https://adminpanel-sandbox.aarshoza.me/',
-          selected: false,
           type: 'website'
         },
         {
@@ -100,7 +89,6 @@ class Carousel extends React.Component {
           subTitle: "The pandemic situation all over the world",
           imgSrc: Covid19,
           link: 'http://covid-19-sandbox.aarshoza.me/',
-          selected: false,
           type: 'website'
         },
         {
@@ -109,7 +97,6 @@ class Carousel extends React.Component {
           subTitle: "Stay updated with latest news for all countries in local languages",
           imgSrc: RNNews,
           // link: 'https://aarshoza.github.io/AdminPanel/index.html',
-          selected: false,
           type: 'app'
         },
       ]
@@ -118,8 +105,8 @@ class Carousel extends React.Component {
 
   handleCardClick = (id, card) => {
     this.setState({ isOpen: true, photoIndex: id })
-    console.log(id, this.state.photoIndex)
-    window.open(this.state.items[id].link, "_blank")
+    const { link } = this.state.items[id]
+    if (link) window.open(link, "_blank")
   }
 
   makeItems = (item) => {
@@ -127,18 +114,9 @@ class Carousel extends React.Component {
   }
 
   render() {
-    const images = [
-      AmazonClone,
-      NetflixClone,
-      iMessageClone,
-      InstagramClone,
-      MessengerClone,
-      AnimeBlog,
-      Connect4U,
-      adminpanel,
-      Covid19,
-      RNNews,
-    ];
+    const { items, photoIndex, isOpen } = this.state;
+    const photo = items[photoIndex];
+    const step = (by) => this.setState({ photoIndex: (photoIndex + by + items.length) % items.length });
     return (
       <Container fluid={true}>
         <h2>
@@ -147,16 +125,11 @@ class Carousel extends React.Component {
         <div>
 
           <Row className="justify-content-around">
-            {this.state.items.map((item) => {
-              if (item.type === 'website') {
-                return (
-                  <Col>
-                    {this.makeItems(item)}
-                  </Col>
-                )
-              }
-            })
-            }
+            {items.filter((item) => item.type === 'website').map((item) => (
+              <Col key={item.id}>
+                {this.makeItems(item)}
+              </Col>
+            ))}
           </Row>
         </div>
         <h2>
@@ -165,46 +138,27 @@ class Carousel extends React.Component {
         <div>
 
           <Row className="justify-content-around">
-            {this.state.items.map((item) => {
-              if (item.type === 'app') {
-                return (
-                  <Col>
-                    {this.makeItems(item)}
-                  </Col>
-                )
-              }
-
-            })
-            }
+            {items.filter((item) => item.type === 'app').map((item) => (
+              <Col key={item.id}>
+                {this.makeItems(item)}
+              </Col>
+            ))}
           </Row>
         </div>
 
-        <div>
-
-          {this.state.isOpen && (
-            <Lightbox
-              discourageDownloads={false}
-              imagePadding={30}
-              enableZoom={true}
-              imageTitle={this.state.items[this.state.photoIndex].title}
-              imageCaption={this.state.items[this.state.photoIndex].subTitle}
-              mainSrc={images[this.state.photoIndex]}
-              nextSrc={images[(this.state.photoIndex + 1) % images.length]}
-              prevSrc={images[(this.state.photoIndex + images.length - 1) % images.length]}
-              onCloseRequest={() => this.setState({ isOpen: false })}
-              onMovePrevRequest={() =>
-                this.setState({
-                  photoIndex: (this.state.photoIndex + images.length - 1) % images.length,
-                })
-              }
-              onMoveNextRequest={() =>
-                this.setState({
-                  photoIndex: (this.state.photoIndex + 1) % images.length,
-                })
-              }
-            />
-          )}
-        </div>
+        <Modal show={isOpen} onHide={() => this.setState({ isOpen: false })} size="xl" centered aria-labelledby="photo-title">
+          <Modal.Header closeButton>
+            <Modal.Title id="photo-title">{photo.title}</Modal.Title>
+          </Modal.Header>
+          <Modal.Body className="text-center">
+            <img className="lightbox-image" src={photo.imgSrc} alt={photo.title} />
+            <p className="mt-3 mb-0">{photo.subTitle}</p>
+          </Modal.Body>
+          <Modal.Footer className="justify-content-between">
+            <Button variant="outline-secondary" onClick={() => step(-1)}>Previous</Button>
+            <Button variant="outline-secondary" onClick={() => step(1)}>Next</Button>
+          </Modal.Footer>
+        </Modal>
 
       </Container>
     );
