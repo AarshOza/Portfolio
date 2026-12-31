@@ -28,8 +28,8 @@ export const PROJECTS = {
     line: 'Browse films and shows, then watch the trailers.',
     meta: '2021, rebuilt 2026, web app',
     ground: '#0B0B0D',
-    heading: 'A tutorial project, made my own',
-    about: 'It began in 2021 as a tutorial clone. The 2026 rebuild gave it its own name and look: 13 rows of films and shows, and a trailer behind every poster.',
+    heading: 'An early clone, made my own',
+    about: 'It began in 2021 as a Netflix clone. The 2026 rebuild gave it its own name and look: 13 rows of films and shows, and a trailer behind every poster.',
     ai: 'Rebuilt with Claude Code',
     facts: [
       ['Front end', 'React 19, Vite'],
