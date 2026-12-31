@@ -1,14 +1,18 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 
 <head>
   <meta charset="utf-8" />
   <link rel="icon" href="/favicon.ico" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="theme-color" content="#000000" />
-  <meta name="description" content="Aarsh Oza's portfolio: personal projects, experience and contact form" />
+  <meta name="theme-color" content="#100C20" />
+  <meta name="description" content="Aarsh Oza's portfolio: apps about films, comics, games and privacy, plus experience and a contact form" />
   <link rel="apple-touch-icon" href="/logo192.png" />
   <link rel="manifest" href="/manifest.json" />
+  <script>
+    // Before the first paint, so a saved light theme doesn't flash dark.
+    try { if (localStorage.getItem('theme') === 'light') document.documentElement.dataset.theme = 'light'; } catch {}
+  </script>
   <title>Aarsh Oza's Portfolio</title>
 </head>
 

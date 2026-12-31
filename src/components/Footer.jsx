@@ -1,22 +1,17 @@
-import React from 'react';
-import { Container, Row, Col } from 'react-bootstrap';
+import { EMAIL, GITHUB, LINKEDIN } from '../data/profile.js';
 
-function Footer() {
-
-  return(
-    <footer className="mt-5">
-      <Container fluid={true}>
-        <Row className="border-top justify-content-between p-3">
-          <Col className="p-0" md={3} sm={12}>
-            Aarsh Oza
-          </Col>
-          <Col className="p-0 d-flex justify-content-end" md={3}>
-            This site was made by Aarsh Oza.
-          </Col>
-        </Row>
-      </Container>
+export default function Footer() {
+  return (
+    <footer>
+      <span>Aarsh Oza</span>
+      <span className="credit">
+        India map shapes from <a href="https://github.com/VictorCazanave/svg-maps">svg-maps</a> by Victor Cazanave, recoloured, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>
+      </span>
+      <span className="links">
+        <a href={GITHUB}>GitHub</a>
+        {LINKEDIN && <a href={LINKEDIN}>LinkedIn</a>}
+        <a href={`mailto:${EMAIL}`}>Email</a>
+      </span>
     </footer>
   );
 }
-
-export default Footer;
