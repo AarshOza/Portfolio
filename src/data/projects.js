@@ -1,4 +1,4 @@
-// Everything the site says about each project. "part" is the "My part" line on its page.
+// Everything the site says about each project. "ai" is the "AI help" line on its page.
 // "\n" in a name is where it breaks on its poster. "ground" is the colour behind the poster.
 export const PROJECTS = {
   comic: {
@@ -6,9 +6,9 @@ export const PROJECTS = {
     line: 'Track the films and series adapted from comics, all in one library.',
     meta: '2026, web app',
     ground: '#C4124F',
-    heading: 'Built end to end, tested the same way',
+    heading: "It knows what's next",
     about: "It follows the next episode of everything I'm watching, what's coming, and how much of each publisher I've seen. TypeScript runs on the server and in the browser.",
-    part: 'Design, front end, server and tests',
+    ai: 'Vibe coded with Claude Code',
     facts: [
       ['Front end', 'React 19, Redux Toolkit, Vite'],
       ['Server', 'Express 5, MongoDB'],
@@ -29,8 +29,8 @@ export const PROJECTS = {
     meta: '2021, rebuilt 2026, web app',
     ground: '#0B0B0D',
     heading: 'A tutorial project, made my own',
-    about: 'It began in 2021 as a tutorial clone. In 2026 I rebuilt it with its own name and look: 13 rows of films and shows, and a trailer behind every poster.',
-    part: '2026 redesign, rebuild and tests',
+    about: 'It began in 2021 as a tutorial clone. The 2026 rebuild gave it its own name and look: 13 rows of films and shows, and a trailer behind every poster.',
+    ai: 'Rebuilt with Claude Code',
     facts: [
       ['Front end', 'React 19, Vite'],
       ['Data', 'TMDB'],
@@ -50,7 +50,7 @@ export const PROJECTS = {
     ground: '#1E0B2B',
     heading: 'It knows what you own',
     about: "Tell it your consoles, phones and emulators, and it shows where to play each game in a series. It covers 50 games so far, across Assassin's Creed and Batman.",
-    part: 'Design, front end, server and tests',
+    ai: 'Vibe coded with Claude Code',
     facts: [
       ['Front end', 'React 19, Redux Toolkit, Tailwind CSS'],
       ['Server', 'Fastify'],
@@ -67,11 +67,11 @@ export const PROJECTS = {
   soft: {
     name: 'Softspoken',
     line: 'A private chat app that asks for no email, phone number or real name.',
-    meta: '2026, web app',
+    meta: '2020, revamped 2026, web app',
     ground: '#2B1A5E',
     heading: 'Private from the first screen',
     about: "Sign in with a passkey, a password or a 12-word phrase. The server stores only public keys. You can't send messages yet: encrypted chat is the next step.",
-    part: 'Name, logo, design, front end and server',
+    ai: 'Revamped with Claude Code',
     facts: [
       ['Front end', 'React 19, Vite'],
       ['Server', 'Hono, SQLite, WebAuthn'],
@@ -92,7 +92,7 @@ export const PROJECTS = {
     ground: '#101B33',
     heading: 'Live figures, with a safety net',
     about: "Leaders and vote shares are read live from Wikipedia. If it can't be reached, the site shows the figures it came with.",
-    part: 'Design, front end, server and tests',
+    ai: 'Improved and secured with Claude Code',
     facts: [
       ['Front end', 'React 19, Recharts, Vite'],
       ['Server', 'Express 5'],
@@ -113,7 +113,7 @@ export const PROJECTS = {
     ground: '#0F2A47',
     heading: 'Still running on current data',
     about: "I first built it in 2020 while learning React. Both original data sources have since closed, so it now reads the World Health Organization's weekly file.",
-    part: 'Design, front end and data',
+    ai: 'Modernized with Claude Code',
     facts: [
       ['Front end', 'React 19, Chart.js, Bootstrap 5'],
       ['Data', 'World Health Organization'],
@@ -132,7 +132,7 @@ export const PROJECTS = {
     ground: '#C0171C',
     heading: 'One app, three platforms',
     about: 'Seven categories, a country picker and search, all from the same code. It is a learning demo and not for commercial use.',
-    part: 'Design, app and tests',
+    ai: 'Modernized with Claude Code',
     facts: [
       ['App', 'React Native, Expo'],
       ['Data', 'Currents News API'],
@@ -151,8 +151,8 @@ export const PROJECTS = {
     live: 'https://anime-blog.vercel.app',
     ground: '#111',
     heading: 'An early design exercise',
-    about: 'I first built it in 2020 while learning HTML and Bootstrap, and modernised it in 2026. There is no blog behind it, but the contact form is real.',
-    part: 'Page design and front end',
+    about: 'I first built it in 2020 while learning HTML and Bootstrap. There is no blog behind it, but the contact form is real.',
+    ai: 'Modernized with Claude Code',
     facts: [
       ['Front end', 'HTML, Bootstrap 5, Vite'],
       ['Tests', 'Playwright'],
@@ -170,8 +170,8 @@ export const PROJECTS = {
     live: 'https://connect4-u.vercel.app',
     ground: '#1450C8',
     heading: 'An early design exercise',
-    about: 'I first built it in 2020 while learning HTML and Bootstrap, and modernised it in 2026. There are no accounts behind it, but the contact form is real.',
-    part: 'Page design and front end',
+    about: 'I first built it in 2020 while learning HTML and Bootstrap. There are no accounts behind it, but the contact form is real.',
+    ai: 'Modernized with Claude Code',
     facts: [
       ['Front end', 'HTML, Bootstrap 5, Vite'],
       ['Tests', 'Playwright'],
@@ -189,8 +189,8 @@ export const PROJECTS = {
     live: 'https://admin-panel-tan.vercel.app',
     ground: '#212529',
     heading: 'Eight screens, no server',
-    about: 'I first built it in 2020 while learning HTML and Bootstrap, and modernised it in 2026. The data is sample text and the buttons do not save.',
-    part: 'Front end',
+    about: 'I first built it in 2020 while learning HTML and Bootstrap. The data is sample text and the buttons do not save.',
+    ai: 'Modernized with Claude Code',
     facts: [
       ['Front end', 'HTML, Bootstrap 5, Quill, Vite'],
       ['Tests', 'Playwright'],

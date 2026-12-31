@@ -79,7 +79,7 @@ function Project({ id }) {
             <p>{project.about}</p>
           </div>
           <dl>
-            {[['My part', project.part], ...project.facts].map(([label, value]) => (
+            {[['AI help', project.ai], ...project.facts].map(([label, value]) => (
               <div key={label}><dt>{label}</dt><dd>{value}</dd></div>
             ))}
           </dl>

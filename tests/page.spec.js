@@ -326,3 +326,10 @@ test('after a section link, Tab continues from that section', async ({ page, bro
   await page.keyboard.press(browserName === 'webkit' ? 'Alt+Tab' : 'Tab');
   await expect(page.locator('#contact a').first()).toBeFocused();
 });
+
+test('every project page says how AI helped', async ({ page }) => {
+  for (const key of Object.keys(PROJECTS)) {
+    await page.goto(`/projects/${key}`);
+    await expect(page.locator('.built dl > div').first(), key).toHaveText(/^AI help.+ with Claude Code$/);
+  }
+});
