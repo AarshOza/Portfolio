@@ -9,35 +9,42 @@ function markPoster(poster) {
   document.querySelectorAll('.art').forEach((art) => { art.style.viewTransitionName = art === poster ? 'poster' : 'none'; });
 }
 
-let openerId;
+// Tiles sit in rows that scroll sideways.
+const rowOf = (link) => link.closest('.tiles, .row');
 
-// Going back home puts the focus on the link that was used to leave.
+let opener; // the link used to leave the home page, and how far its row was scrolled
+
+// Going back home puts the focus on that link and its row where it was.
 export function useReturnToOpener() {
   const type = useNavigationType();
   useLayoutEffect(() => {
-    const opener = type === 'POP' && openerId && document.getElementById(openerId);
-    if (!opener) return;
-    markPoster(posterOf(opener));
-    opener.focus({ preventScroll: true });
-  }, [type]);
+    const link = type === 'POP' && opener && document.getElementById(opener.id);
+    if (!link) return;
+    const row = rowOf(link);
+    if (row) row.scrollLeft = opener.left;
+    markPoster(posterOf(link));
+    link.focus({ preventScroll: true });
+  }, []); // on arrival only, not on Back between two sections
 }
 
 // Give it an id on the home page, so Back can find it again.
 export default function ProjectLink({ project, id, ...props }) {
-  const depth = useLocation().state?.depth ?? 0;
+  const { pathname, state } = useLocation();
+  // Steps from the home page, so Back can return there. Unknown when a project was opened directly.
+  const depth = pathname === '/' ? 1 : state?.depth && state.depth + 1;
   const [pointer, setPointer] = useState(false);
   return (
     <Link
       {...props}
       id={id}
       to={`/projects/${project}`}
-      state={{ depth: depth + 1 }}
+      state={{ depth }}
       viewTransition={pointer} // the keyboard switches at once
       onPointerDown={() => setPointer(true)}
       onKeyDown={() => setPointer(false)}
-      onClick={(event) => {
-        markPoster(posterOf(event.currentTarget));
-        if (id) openerId = id;
+      onClick={({ currentTarget }) => {
+        markPoster(posterOf(currentTarget));
+        if (id) opener = { id, left: rowOf(currentTarget)?.scrollLeft };
       }}
     />
   );

@@ -245,3 +245,84 @@ test('sending while offline says so and keeps the message', async ({ page, conte
   await expect(page.getByRole('link', { name: 'Email it instead' })).toHaveCount(0);
   await expect(page.getByLabel('Message')).toHaveValue(HELLO[2]);
 });
+
+test('Back returns to the same place along the shelf', async ({ page }) => {
+  await page.goto('/');
+  const tile = page.locator('#tile-admin');
+  await tile.scrollIntoViewIfNeeded();
+  await tile.click();
+  await page.getByRole('button', { name: 'Back to projects' }).click();
+  await expect(tile).toBeFocused();
+  await expect(tile).toBeInViewport({ ratio: 0.9 });
+});
+
+test('Back leads home after moving on from a project opened directly', async ({ page }) => {
+  await page.goto('/projects/covid');
+  await page.locator('.next .tile').first().click();
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('RN News');
+  await page.getByRole('button', { name: 'Back to projects' }).click();
+  await expect(page).toHaveURL(/\/$/);
+});
+
+test('pressing Escape twice does not leave the site', async ({ page }) => {
+  await page.goto('/');
+  await page.locator('#tile-comic').click();
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('ComicVerse');
+  await page.evaluate(() => {
+    for (const repeat of [false, false, true]) dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', repeat }));
+  });
+  await page.waitForTimeout(500);
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Aarsh Oza');
+});
+
+for (const [width, height] of [[1280, 633], [900, 600], [390, 600]]) {
+  test(`every project page shows its buttons in full at ${width}x${height}`, async ({ page }) => {
+    await page.setViewportSize({ width, height });
+    for (const key of Object.keys(PROJECTS)) {
+      await page.goto(`/projects/${key}`);
+      const room = await page.evaluate(() => document.querySelector('.hero').getBoundingClientRect().bottom
+        - document.querySelector('.hero .btns').getBoundingClientRect().bottom);
+      expect(room, key).toBeGreaterThan(0);
+    }
+  });
+}
+
+test('the focus is visible on the not-found page in the light theme', async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('theme', 'light'));
+  await page.goto('/no-such-page');
+  const link = page.getByRole('link', { name: 'Go to the home page' });
+  await page.keyboard.press('Tab');
+  await link.focus();
+  await expect(link).not.toHaveCSS('outline-color', 'rgb(255, 255, 255)');
+});
+
+test('"Email it instead" uses the message as it is now', async ({ page }) => {
+  await page.route(EMAIL_API, (route) => route.abort());
+  await page.goto('/#contact');
+  await submit(page, 'Ada', 'ada@example.com', 'old');
+  const link = page.getByRole('link', { name: 'Email it instead' });
+  await expect(link).toHaveAttribute('href', /body=old$/);
+  await page.getByLabel('Message').fill('new');
+  await expect(link).toHaveAttribute('href', /body=new$/);
+});
+
+test('browser Back between sections leaves the focus alone', async ({ page }) => {
+  await page.goto('/');
+  await page.locator('#tile-comic').click();
+  await page.getByRole('button', { name: 'Back to projects' }).click();
+  await expect(page.locator('#tile-comic')).toBeFocused();
+  await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'About' }).click();
+  await expect(page).toHaveURL(/#about$/);
+  await page.goBack();
+  await expect(page).toHaveURL(/\/$/);
+  await page.waitForTimeout(200);
+  await expect(page.locator('#tile-comic')).not.toBeFocused();
+});
+
+test('after a section link, Tab continues from that section', async ({ page, browserName }) => {
+  await page.goto('/');
+  await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Contact' }).press('Enter');
+  await expect(page.locator('#contact')).toBeFocused();
+  await page.keyboard.press(browserName === 'webkit' ? 'Alt+Tab' : 'Tab');
+  await expect(page.locator('#contact a').first()).toBeFocused();
+});

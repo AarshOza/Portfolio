@@ -20,7 +20,7 @@ export default function ContactForm() {
   const form = useRef(null);
   const [errors, setErrors] = useState({});
   const [phase, setPhase] = useState('ready'); // ready, sending, sent, failed or offline
-  const [last, setLast] = useState({}); // what was sent last
+  const [last, setLast] = useState({}); // what was sent, or would be now
   const sending = phase === 'sending';
 
   const check = (field) => {
@@ -28,6 +28,9 @@ export default function ContactForm() {
     setErrors((current) => ({ ...current, [field.name]: problem }));
     return !problem;
   };
+
+  const read = () => Object.fromEntries(['name', 'email', 'message']
+    .map((name) => [name, form.current.elements[name].value.trim()]));
 
   const submit = async (event) => {
     event.preventDefault();
@@ -40,7 +43,7 @@ export default function ContactForm() {
       return;
     }
 
-    const values = { name: name.value.trim(), email: email.value.trim(), message: message.value.trim() };
+    const values = read();
     setLast(values);
     setPhase('sending');
     try {
@@ -71,7 +74,7 @@ export default function ContactForm() {
   const error = (name) => errors[name] && <span className="err" id={`${name}-error`}>{errors[name]}</span>;
 
   return (
-    <form noValidate ref={form} onSubmit={submit}>
+    <form noValidate ref={form} onSubmit={submit} onChange={() => phase === 'failed' && setLast(read())}>
       <div className="field">
         <label htmlFor="name">Full name</label>
         <input autoComplete="name" {...field('name')} />

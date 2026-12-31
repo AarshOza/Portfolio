@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { useLocation } from 'react-router';
+import { useLocation, useNavigationType } from 'react-router';
 
 import Icon from './Icon.jsx';
 import SectionLink from './SectionLink.jsx';
@@ -34,7 +34,9 @@ function ThemeButton() {
 }
 
 export default function Header() {
-  const { pathname } = useLocation();
+  const location = useLocation();
+  const { pathname } = location;
+  const type = useNavigationType();
   const menu = useRef(null);
   const [solid, setSolid] = useState(false);
   const [section, setSection] = useState();
@@ -54,6 +56,11 @@ export default function Header() {
       removeEventListener('resize', update);
     };
   }, [pathname]);
+
+  // After a section link, Tab continues from that section.
+  useEffect(() => {
+    if (type !== 'POP' && location.hash) document.getElementById(location.hash.slice(1))?.focus({ preventScroll: true });
+  }, [location, type]);
 
   const links = SECTIONS.map(([id, label]) => (
     <SectionLink

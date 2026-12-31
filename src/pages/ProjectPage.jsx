@@ -17,12 +17,19 @@ function Project({ id }) {
   const back = useRef(null);
   const gallery = useRef(null);
   const navigate = useNavigate();
-  const depth = useLocation().state?.depth; // how many projects deep, counted from the home page
+  const { key, state } = useLocation();
+  const leaving = useRef(false);
+
+  const leave = () => {
+    if (leaving.current) return; // a second press would go back past the home page
+    leaving.current = true;
+    navigate(state?.depth ? -state.depth : '/');
+  };
 
   useEffect(() => {
     document.title = `${name} | Aarsh Oza`;
-    if (depth) back.current.focus({ preventScroll: true });
-  }, [name, depth]);
+    if (key !== 'default') back.current.focus({ preventScroll: true }); // not on the first page of a visit
+  }, [name, key]);
 
   useEffect(() => {
     const onKey = (event) => {
@@ -40,7 +47,7 @@ function Project({ id }) {
   return (
     <main>
       <section className="own hero" style={{ background: project.ground }}>
-        <button className="back" ref={back} onClick={() => navigate(depth ? -depth : '/')}><Icon d={LEFT} />Back to projects</button>
+        <button className="back" ref={back} onClick={leave}><Icon d={LEFT} />Back to projects</button>
         <Art id={id} />
         <div className="copy">
           <h1 className={`mark m-${id}`}>{project.name}</h1>

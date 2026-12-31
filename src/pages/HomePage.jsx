@@ -45,7 +45,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="own comic" id="projects">
+      <section className="own comic" id="projects" tabIndex={-1}>
         <Art id="comic" />
         <div className="copy">
           <h2>ComicVerse</h2>
@@ -99,7 +99,7 @@ export default function HomePage() {
 
       <Shelf projects={MORE} />
 
-      <section className="about" id="about">
+      <section className="about" id="about" tabIndex={-1}>
         <div>
           <h2 className="wide">Be smart, not just a workhorse.</h2>
           <p>I'm a front-end developer working with React, Node and MongoDB. When I'm not learning something new, I'm on geeky side projects or watching soccer.</p>
@@ -111,7 +111,7 @@ export default function HomePage() {
         </dl>
       </section>
 
-      <section className="contact" id="contact">
+      <section className="contact" id="contact" tabIndex={-1}>
         <div>
           <h2 className="wide">Let's talk</h2>
           <p>Send me a message here, or write to <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.</p>
