@@ -4,7 +4,7 @@ export const INTRO =
 export const EMAIL = 'aarsh@aarshoza.me';
 export const GITHUB = 'https://github.com/AarshOza';
 // Paste the full address of your profile here. While it is empty, the footer has no LinkedIn link.
-export const LINKEDIN = 'www.linkedin.com/in/aarsh-oza';
+export const LINKEDIN = 'https://www.linkedin.com/in/aarsh-oza';
 
 export const JOBS = [
 	{
