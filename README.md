@@ -18,15 +18,21 @@ npx playwright install chromium
 npm test           # in a real browser; no email is sent
 ```
 
+## Edit the content
+
+- `src/data/profile.js`: intro, email, GitHub, LinkedIn and jobs.
+- `src/data/projects.js`: everything said about each project.
+- `src/art.js`: the poster drawings. Screenshots are in `src/assets/screens`, with small copies for the opening wall in `src/assets/wall`.
+
 ## Built with
 
-[React](https://react.dev), [React Router](https://reactrouter.com), [React Bootstrap](https://react-bootstrap.netlify.app) and [Vite](https://vite.dev). Vercel builds it using `vercel.json`.
+[React](https://react.dev), [React Router](https://reactrouter.com) and [Vite](https://vite.dev). The India map shapes come from [svg-maps](https://github.com/VictorCazanave/svg-maps) (CC BY 4.0). Vercel builds it using `vercel.json`.
 
 ## Changes in 2026
 
 Modernized with [Claude Code](https://claude.com/claude-code). The original is in the git history.
 
-- Create React App moved to Vite, React 16 to 19, Bootstrap 4 to 5, and Node 12 to 26.
+- New design: projects as posters in a library, each with its own page, in dark and light.
+- Create React App moved to Vite, React 16 to 19, and Node 12 to 26. Bootstrap is gone.
 - The contact form no longer sends when a field is invalid.
-- Project links open once instead of twice.
 - Added browser tests, and removed an unused mail server and other dead code.
