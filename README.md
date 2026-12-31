@@ -24,6 +24,10 @@ npm test           # in a real browser; no email is sent
 - `src/data/projects.js`: everything said about each project.
 - `src/art.js`: the poster drawings. Screenshots are in `src/assets/screens`, with small copies for the opening wall in `src/assets/wall`.
 
+## Roadmap
+
+What could come next is in [ROADMAP.md](ROADMAP.md).
+
 ## Built with
 
 [React](https://react.dev), [React Router](https://reactrouter.com) and [Vite](https://vite.dev). The India map shapes come from [svg-maps](https://github.com/VictorCazanave/svg-maps) (CC BY 4.0). Vercel builds it using `vercel.json`.
