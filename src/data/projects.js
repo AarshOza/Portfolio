@@ -45,7 +45,7 @@ export const PROJECTS = {
   },
   nexus: {
     name: 'NEXUS',
-    line: 'Which game to play next, and on which console.',
+    line: 'Where to play each game in a series, on the hardware you own.',
     meta: '2026, web app',
     ground: '#1E0B2B',
     heading: 'It knows what you own',

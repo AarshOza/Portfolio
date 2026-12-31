@@ -68,7 +68,7 @@ export default function HomePage() {
           <Art id="nexus" />
           <div className="copy">
             <h2 className="m-nexus">NEXUS</h2>
-            <p>Which game to play next, and on which console.</p>
+            <p>Where to play each game in a series, on the hardware you own.</p>
             <See project="nexus">See Nexus</See>
           </div>
         </div>
