@@ -4,6 +4,12 @@ My personal site: projects, experience and a contact form. I first built it in 2
 
 **Live:** https://portfolio.aarshoza.me
 
+![The home page: a wall of project screenshots above the name, a short intro and a row of project posters](docs/home.webp)
+
+| Project page | Contact form, light theme | Phone |
+|---|---|---|
+| <img src="docs/project.webp" alt="The Nexus page, with its poster and a short description" width="380"> | <img src="docs/contact.webp" alt="The contact form in the light theme" width="380"> | <img src="docs/phone.webp" alt="The home page on a phone-sized screen" width="140"> |
+
 The contact form emails me through [EmailJS](https://www.emailjs.com).
 
 ## Run
