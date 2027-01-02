@@ -10,7 +10,7 @@ import Wall from '../components/Wall.jsx';
 import { EMAIL, INTRO, JOBS } from '../data/profile.js';
 import { SCREENS } from '../images.js';
 
-const MAIN = ['comic', 'teaser', 'nexus', 'soft', 'india'];
+const MAIN = ['comic', 'teaser', 'nexus', 'soft', 'humkeep', 'india'];
 const MORE = ['covid', 'rnnews', 'anime', 'connect', 'admin'];
 
 function See({ project, children }) {
@@ -86,6 +86,15 @@ export default function HomePage() {
           <img src={SCREENS.softphone} width="585" height="1266" loading="lazy" alt="Pairing code screen" />
           <img src={SCREENS.softphone2} width="585" height="1266" loading="lazy" alt="Recovery phrase screen" />
         </div>
+      </section>
+
+      <section className="own comic humkeep">
+        <div className="copy">
+          <h2>Humkeep</h2>
+          <p>A private player for your own music files. It works offline, and the cover can become a turning record.</p>
+          <See project="humkeep">See Humkeep</See>
+        </div>
+        <img className="shot" src={SCREENS.humkeepvinyl} width="1600" height="1000" loading="lazy" alt="Humkeep's large player, with a record in front of its cover" />
       </section>
 
       <section className="own india">

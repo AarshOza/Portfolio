@@ -6,8 +6,8 @@ import { WALL } from '../images.js';
 const SCREENS = [
   'connectcontact', 'covid', 'mapwide', 'nexusretro', 'softdark', 'comicstats', 'nexussettings',
   'adminposts', 'nexusboard', 'connect', 'soft', 'nexusps5', 'anime', 'animecontact',
-  'comicepisodes', 'leaders', 'comicnext', 'rnnews', 'teaser', 'adminadd', 'admin',
-  'trailer', 'comicexplore', 'adminlogin', 'comicdetails', 'comic', 'adminprofile', 'admindetails',
+  'comicepisodes', 'leaders', 'comicnext', 'rnnews', 'teaser', 'humkeepvinyl', 'admin',
+  'trailer', 'comicexplore', 'humkeepalbums', 'comicdetails', 'comic', 'adminprofile', 'admindetails',
 ];
 
 // Places a screen on the inside of a cylinder. The middle ones arrive first.

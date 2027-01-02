@@ -85,6 +85,27 @@ export const PROJECTS = {
       ['softphone2', 'Saving the recovery phrase'],
     ],
   },
+  humkeep: {
+    name: 'Humkeep',
+    line: 'A private player for your own music files.',
+    meta: '2021, rebuilt 2027, Mac app',
+    ground: '#C83A21',
+    heading: 'Your music, kept to yourself',
+    about: 'It began in 2021 as a Spotify clone and now plays music files you own. The window takes its colour from the album cover, and the cover can become a turning record. It works offline and never changes your files.',
+    ai: 'Rebuilt with Claude Code',
+    facts: [
+      ['App', 'Tauri, Rust'],
+      ['Front end', 'React 19, TypeScript, Vite'],
+      ['Tests', 'Vitest, Testing Library, Cargo'],
+      ['Status', 'Plays music, paused, no download yet'],
+    ],
+    screens: [
+      ['humkeepvinyl', 'The record turns while a song plays'],
+      ['humkeepalbum', "An album's page, in its cover's colours"],
+      ['humkeepalbums', 'Albums'],
+      ['humkeepartists', 'Artists'],
+    ],
+  },
   india: {
     name: 'India Political\nDashboard',
     line: 'Who governs each state, with party, alliance and vote shares.',
