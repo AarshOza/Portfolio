@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test';
 
 const EMAIL_API = '**/api.emailjs.com/**';
 const PROJECTS = {
-  comic: 'ComicVerse', teaser: 'TEASERBOX', nexus: 'NEXUS', soft: 'Softspoken', india: 'India Political Dashboard',
+  comic: 'ComicVerse', teaser: 'TEASERBOX', nexus: 'NEXUS', soft: 'Softspoken', humkeep: 'Humkeep', india: 'India Political Dashboard',
   covid: 'COVID-19 Dashboard', rnnews: 'RN News', anime: 'Anime Blog', connect: 'Connect4U', admin: 'Admin Panel',
 };
 

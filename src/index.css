@@ -351,8 +351,8 @@ section[id] {
 }
 .tiles {
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: 20px;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 16px;
 }
 .tile {
   container-type: inline-size;
@@ -434,6 +434,7 @@ section[id] {
     .left,
     .right,
     .lens,
+    .record,
     .map,
     .w1,
     .w2,
@@ -487,6 +488,9 @@ section[id] {
     }
     & .lens {
       transform: scale(0.9);
+    }
+    & .record {
+      transform: translateX(70px) rotate(90deg);
     }
     & .map {
       transform: translate(800px, -40px) scale(1.52);
@@ -559,6 +563,9 @@ section[id] {
   height: min(56vw, 900px);
   min-height: 540px;
   background: #c4124f;
+}
+.humkeep {
+  background: #c83a21;
 }
 .comic .copy {
   position: absolute;
